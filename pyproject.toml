@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "harness-llm"
+version = "0.1.0"
+description = "Reproducible CPU-friendly evaluation of language models"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "httpx>=0.28,<1",
+    "jinja2>=3.1,<4",
+    "numpy>=2,<3",
+    "pyarrow>=19,<25",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+dashboard = ["altair>=5,<7", "streamlit>=1.42,<2"]
+mlflow = ["mlflow-skinny>=3,<4"]
+wandb = ["wandb>=0.19,<1"]
+
+[project.scripts]
+evalh = "evalh.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15,<2",
+    "pre-commit>=4,<5",
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "respx>=0.22,<1",
+    "ruff>=0.11,<1",
+    "types-pyyaml>=6,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalh"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "mlflow.*", "wandb.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow' --cov=evalh --cov-report=term-missing --cov-fail-under=70"
+markers = ["slow: real model or external service integration"]

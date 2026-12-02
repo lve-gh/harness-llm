@@ -1,0 +1,15 @@
+name: gsm8k
+type: numeric
+dataset:
+  id: openai/gsm8k
+  subset: main
+  split: test
+  few_shot_split: train
+answer: answer
+reference_regex: '####\s*(.+)'
+template: |
+  Solve the problem. Output only the final number.
+  Problem: {{ question }}
+  Answer:
+generation:
+  max_tokens: 20

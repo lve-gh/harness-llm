@@ -1,0 +1,22 @@
+name: tiny_arc
+type: multiple_choice
+dataset:
+  id: tinyBenchmarks/tinyAI2_arc
+  subset: ARC-Challenge
+  split: test
+  few_shot_split: train
+  limit: 100
+answer: answerKey
+template: |
+  Choose the correct answer. Output only its label.
+  Question: {{ question }}
+  {% for label in choices.label -%}
+  {{ label }}. {{ choices.text[loop.index0] }}
+  {% endfor -%}
+  Answer:
+extract:
+  labels: [A, B, C, D, E, '1', '2', '3', '4', '5']
+  regex:
+    - '(?i)^\s*\(?([a-e1-5])(?:[.)]|\s*$)'
+generation:
+  max_tokens: 8

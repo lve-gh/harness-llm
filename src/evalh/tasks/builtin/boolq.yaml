@@ -1,0 +1,17 @@
+name: boolq
+type: bool
+dataset:
+  id: google/boolq
+  split: validation
+  few_shot_split: train
+answer: answer
+template: |
+  Answer the question using the passage. Output only Yes or No.
+  Passage: {{ passage }}
+  Question: {{ question }}
+  Answer:
+extract:
+  regex:
+    - '(?i)^\s*(yes|no|true|false)\b[.!,:]?'
+generation:
+  max_tokens: 8

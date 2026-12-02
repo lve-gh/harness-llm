@@ -1,0 +1,21 @@
+name: arc_easy
+type: multiple_choice
+dataset:
+  id: allenai/ai2_arc
+  subset: ARC-Easy
+  split: test
+  few_shot_split: train
+answer: answerKey
+template: |
+  Choose the correct answer. Output only its label.
+  Question: {{ question }}
+  {% for label in choices.label -%}
+  {{ label }}. {{ choices.text[loop.index0] }}
+  {% endfor -%}
+  Answer:
+extract:
+  labels: [A, B, C, D, E, '1', '2', '3', '4', '5']
+  regex:
+    - '(?i)^\s*\(?([a-e1-5])(?:[.)]|\s*$)'
+generation:
+  max_tokens: 8

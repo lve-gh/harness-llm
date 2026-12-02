@@ -1,0 +1,49 @@
+x-app: &app
+  image: harness-llm:local
+  build: .
+
+services:
+  dashboard:
+    <<: *app
+    environment:
+      EVALH_RUNS_DIR: ${EVALH_RUNS_DIR:-/data/demo/runs}
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - results:/data
+    depends_on:
+      demo:
+        condition: service_completed_successfully
+
+  demo:
+    <<: *app
+    command: ["evalh", "demo", "--output", "/data/demo"]
+    volumes:
+      - results:/data
+
+  runner:
+    <<: *app
+    profiles: [benchmark]
+    command: ["evalh", "matrix", "examples/matrix.yaml", "--output", "/data"]
+    environment:
+      EVALH_BASE_URL: ${EVALH_BASE_URL:-http://ollama:11434/v1}
+      EVALH_MODEL: ${EVALH_MODEL:-}
+      EVALH_API_KEY: ${EVALH_API_KEY:-}
+      EVALH_CACHE_NAMESPACE: ${EVALH_CACHE_NAMESPACE:-}
+    volumes:
+      - results:/data
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    profiles: [benchmark]
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - models:/root/.ollama
+
+volumes:
+  results:
+  models:

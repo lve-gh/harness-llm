@@ -1,0 +1,21 @@
+name: parus
+type: multiple_choice
+dataset:
+  id: OVHaiLLM/russian_super_glue
+  subset: parus
+  split: validation
+  few_shot_split: train
+answer: label | choice_label
+template: |
+  Выбери наиболее вероятное {{ 'следствие' if question == 'effect' else 'объяснение' }}.
+  Ситуация: {{ premise }}
+  1. {{ choice1 }}
+  2. {{ choice2 }}
+  Напиши только номер варианта.
+  Ответ:
+extract:
+  labels: ['1', '2']
+  regex:
+    - '^\s*\(?([12])(?:[.)]|\s*$)'
+generation:
+  max_tokens: 8

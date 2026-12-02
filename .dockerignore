@@ -1,0 +1,11 @@
+.git
+.venv
+.evalh
+.env
+.coverage
+**/__pycache__
+.ruff_cache
+.mypy_cache
+.pytest_cache
+wandb
+mlruns

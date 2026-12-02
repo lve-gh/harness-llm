@@ -1,0 +1,20 @@
+name: danetqa
+type: bool
+dataset:
+  id: OVHaiLLM/russian_super_glue
+  subset: danetqa
+  split: validation
+  few_shot_split: train
+answer: label
+answer_map: {0: 'нет', 1: 'да'}
+few_shot_answers: {'yes': 'да', 'no': 'нет'}
+template: |
+  Ответь на вопрос по тексту. Напиши только «да» или «нет».
+  Текст: {{ passage }}
+  Вопрос: {{ question }}
+  Ответ:
+extract:
+  regex:
+    - '(?i)^\s*«?(да|нет|yes|no)\b'
+generation:
+  max_tokens: 8

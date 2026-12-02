@@ -1,0 +1,10 @@
+models:
+  - qwen2.5:0.5b
+  - qwen2.5:1.5b
+  - llama3.2:1b
+  - gemma3:1b
+  - smollm2:1.7b
+tasks: [boolq, gsm8k, arc_easy, danetqa]
+prompts: [zero-shot, 3-shot]
+seed: 42
+limit: 20

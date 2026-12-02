@@ -1,0 +1,22 @@
+name: tiny_mmlu
+type: multiple_choice
+dataset:
+  id: tinyBenchmarks/tinyMMLU
+  subset: all
+  split: test
+  few_shot_split: dev
+  limit: 100
+answer: answer | choice_label
+template: |
+  Choose the correct answer. Output only its letter.
+  Question: {{ question }}
+  {% for option in choices -%}
+  {{ loop.index0 | choice_label }}. {{ option }}
+  {% endfor -%}
+  Answer:
+extract:
+  labels: [A, B, C, D]
+  regex:
+    - '(?i)^\s*\(?([a-d])(?:[.)]|\s*$)'
+generation:
+  max_tokens: 8
